@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-__HASH__'; worker-src blob:; style-src 'unsafe-inline'; font-src data:; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="Convert LaTeX in existing .docx files or Markdown to editable Word equations. Preview, correct and download locally. No sign-in, no uploads.">
+  <meta name="theme-color" content="#f5f6f1">
+  <title>TeXLift — LaTeX to editable Word equations</title>
+  <link rel="icon" href="data:image/svg+xml;base64,__ICON__">
+  <style>/* STYLE */</style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <div class="brand" aria-label="TeXLift"><img src="data:image/svg+xml;base64,__ICON__" alt="" width="38" height="38">TeXLift</div>
+      <div class="nav-right">
+        <button id="guide" class="flat"><i data-i="help"></i><span data-t="help"></span></button>
+        <button id="language" class="flat"><i data-i="world"></i><span data-t="otherLanguage"></span></button>
+        <a class="github" href="https://github.com/shenhuang343/texlift" target="_blank" rel="noopener noreferrer">
+          <i data-i="github"></i><span data-t="star"></span><i data-i="arrow"></i>
+        </a>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="intro">
+      <div>
+        <h1><span data-t="title"></span><em data-t="word"></em><span data-t="end"></span></h1>
+        <p data-t="intro"></p>
+      </div>
+      <div class="actions">
+        <input type="file" id="file" accept=".docx,.md,.markdown,.txt" hidden>
+        <button id="open" class="button"><i data-i="folder"></i><span data-t="open"></span></button>
+        <button id="download" class="button primary" disabled><i data-i="download"></i><span data-t="download"></span></button>
+      </div>
+    </div>
+
+    <div id="error" role="alert" hidden><i data-i="warning"></i><span></span><button class="icon" id="dismiss" data-a="close"><i data-i="x"></i></button></div>
+    <div class="workbench">
+      <section class="source panel">
+        <div class="toolbar">
+          <div class="tabs" id="types">
+            <button id="markdown" aria-pressed="true"><i data-i="code"></i><span>Markdown</span></button>
+            <button id="formula" aria-pressed="false"><i data-i="sigma"></i><span data-t="formula"></span></button>
+          </div>
+          <div class="source-file" id="docxName" hidden><i data-i="file"></i><strong></strong></div>
+          <div class="dropdown">
+            <button id="examples" class="flat" aria-expanded="false" aria-controls="sampleMenu"><span data-t="examples"></span><i data-i="chevron"></i></button>
+            <div id="sampleMenu" class="menu" hidden>
+              <button data-example="worksheet"><i data-i="file"></i><span data-t="worksheet"></span></button>
+              <button data-example="gaussian"><i data-i="integral"></i><span data-t="gaussian"></span></button>
+              <button data-example="matrices"><i data-i="matrix"></i><span data-t="matrices"></span></button>
+              <button data-example="broken"><i data-i="wrench"></i><span data-t="broken"></span></button>
+            </div>
+          </div>
+        </div>
+        <div class="editor" id="editor">
+          <pre id="numbers" aria-hidden="true"></pre>
+          <pre id="highlight" aria-hidden="true"></pre>
+          <textarea id="input" data-a="source" spellcheck="false" autocorrect="off" autocomplete="off" autocapitalize="off" wrap="off"></textarea>
+        </div>
+        <div id="occurrences" class="scroll" hidden></div>
+        <div class="bar">
+          <label id="dollarLabel"><input type="checkbox" class="switch" id="dollar" checked><span data-t="detect"></span></label>
+          <span id="formulaHint" data-t="bare" hidden></span>
+          <div class="end">
+            <button class="flat" id="original" hidden><i data-i="download"></i><span data-t="original"></span></button>
+            <button class="flat" id="paste"><i data-i="paste"></i><span data-t="paste"></span></button>
+            <button class="flat" id="clear"><i data-i="trash"></i><span data-t="clear"></span></button>
+          </div>
+        </div>
+      </section>
+
+      <section class="review panel">
+        <div class="toolbar">
+          <h2><i data-i="scan"></i><span data-t="review"></span><span id="total">0</span></h2>
+          <button id="all" class="flat" data-t="none"></button>
+        </div>
+        <div id="results" class="scroll" aria-busy="true"></div>
+        <div class="bar">
+          <div class="status" role="status"><i data-i="checkcircle"></i><span id="summary"></span></div>
+          <button id="issues" class="flat" hidden></button>
+          <span id="format">Word · OMML</span>
+        </div>
+      </section>
+    </div>
+    <footer>
+      <span class="privacy"><i data-i="shield"></i><span data-t="privacy"></span></span>
+      <div class="end">
+        <a href="https://github.com/shenhuang343/texlift#command-line" id="cli" target="_blank" rel="noopener noreferrer"><i data-i="terminal"></i><span data-t="cli"></span></a>
+        <button class="flat" id="about">TeXLift v__VERSION__</button>
+      </div>
+    </footer>
+    <noscript>Enable JavaScript to run TeXLift offline.</noscript>
+  </main>
+  <div id="drop" hidden><div><i data-i="folder"></i><h2 data-t="drop"></h2><p>.docx · .md · .txt</p></div></div>
+  <div id="toast" role="status" hidden></div>
+  <dialog id="editDialog">
+    <div class="dialog-title"><h2 id="editHeading"></h2><button class="icon" data-a="close" data-close><i data-i="x"></i></button></div>
+    <div id="context"></div>
+    <label for="tex" data-t="noDelim"></label>
+    <textarea id="tex" rows="4" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+    <div id="live" aria-live="polite"></div>
+    <p class="note" data-t="editNote"></p>
+    <div class="dialog-actions">
+      <button class="flat" id="reset" data-t="reset"></button>
+      <button class="button" data-close data-t="cancel"></button>
+      <button class="button primary" id="save" data-t="apply"></button>
+    </div>
+  </dialog>
+  <dialog id="helpDialog">
+    <div class="dialog-title"><h2 data-t="guideTitle"></h2><button class="icon" data-a="close" data-close><i data-i="x"></i></button></div>
+    <div id="guideBody"></div>
+    <div class="dialog-actions">
+      <a href="https://github.com/shenhuang343/texlift" target="_blank" rel="noopener noreferrer" class="flat" data-t="docs"></a>
+      <button class="button primary" data-close data-t="done"></button>
+    </div>
+  </dialog>
+  <dialog id="copyDialog">
+    <div class="dialog-title"><h2 data-t="copyAs"></h2><button class="icon" data-a="close" data-close><i data-i="x"></i></button></div>
+    <div class="copy-tabs">
+      <button data-copy="latex" aria-pressed="true">LaTeX</button>
+      <button data-copy="mathml" aria-pressed="false">MathML</button>
+      <button data-copy="omml" aria-pressed="false">OMML</button>
+    </div>
+    <textarea id="copyText" rows="7" data-a="source" readonly></textarea>
+    <div class="dialog-actions"><button class="button" data-close data-t="close"></button><button id="copyGo" class="button primary"><i data-i="copy"></i><span data-t="copy"></span></button></div>
+  </dialog>
+  <dialog id="credits">
+    <div class="dialog-title"><h2>TeXLift v__VERSION__</h2><button class="icon" data-a="close" data-close><i data-i="x"></i></button></div>
+    <p data-t="credits"></p><pre>__NOTICES__</pre>
+  </dialog>
+  <div id="startup" role="alert" hidden></div>
+  <script>/* APP */</script>
+</body>
+</html>
