@@ -1,0 +1,55 @@
+{
+  "name": "texlift",
+  "version": "1.0.0",
+  "description": "Repair LaTeX in an existing DOCX or turn mathematical Markdown into editable Word equations, entirely offline.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "texlift": "./src/cli.js"
+  },
+  "exports": "./src/index.js",
+  "files": [
+    "src",
+    "LICENSE",
+    "README.md",
+    "README.zh-CN.md"
+  ],
+  "scripts": {
+    "build": "node scripts/build.js",
+    "test": "node --test tests/*.test.js",
+    "test:browser": "node scripts/browser-test.js",
+    "examples": "node scripts/examples.js",
+    "check": "npm test && npm run build && npm run test:browser"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/shenhuang343/texlift.git"
+  },
+  "keywords": [
+    "latex",
+    "docx",
+    "word",
+    "equations",
+    "omml",
+    "markdown",
+    "mathml",
+    "offline",
+    "cli"
+  ],
+  "dependencies": {
+    "@xmldom/xmldom": "0.9.12",
+    "fflate": "0.8.4",
+    "markdown-it": "15.2.1",
+    "temml": "0.14.1"
+  },
+  "devDependencies": {
+    "@fontsource-variable/dm-sans": "6.0.0",
+    "@fontsource/stix-two-math": "6.0.0",
+    "esbuild": "0.28.2",
+    "playwright-core": "1.66.1",
+    "prettier": "3.10.3"
+  }
+}
