@@ -25,6 +25,13 @@ jobs:
       - run: npm test
       - run: npm run examples && git diff --exit-code -- examples
       - run: npm run build
+      - name: Check the offline archive
+        run: |
+          unzip -q dist/TeXLift-*.zip -d .artifacts/offline
+          cd .artifacts/offline
+          sha256sum --check SHA256SUMS
+          cmp TeXLift.html ../../dist/TeXLift.html
+          cmp texlift.mjs ../../dist/texlift.mjs
       - run: node dist/texlift.mjs --strict --check examples/worksheet.docx
       - run: npx --no-install playwright-core install --with-deps chromium firefox webkit
       - run: npm run test:browser

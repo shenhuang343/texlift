@@ -2,6 +2,7 @@ import { build } from 'esbuild';
 import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { xml } from '../src/xml.js';
+import { pack } from '../src/archive.js';
 import { version } from '../src/version.js';
 
 const read = (path) => readFile(path, 'utf8');
@@ -94,3 +95,14 @@ for (const [name, data] of Object.entries(files)) {
   console.log(`${name} · ${Math.round(Buffer.byteLength(data) / 1024)} KiB`);
 }
 await writeFile('dist/SHA256SUMS', manifest);
+const archive = pack({
+  ...files,
+  SHA256SUMS: manifest,
+  LICENSE: await read('LICENSE'),
+  'README.txt': await read('scripts/offline.txt'),
+});
+const archiveName = `TeXLift-${version}.zip`;
+await writeFile('dist/' + archiveName, archive);
+console.log(
+  `${archiveName} · ${Math.round(archive.length / 1024)} KiB · SHA-256 ${digest(archive, 'hex')}`,
+);

@@ -5,7 +5,7 @@
   也可以粘贴 Markdown、从网页复制公式，或用命令行一次处理多个文件。</p>
   <p>
     <a href="https://shenhuang343.github.io/texlift/?example=worksheet&amp;lang=zh"><strong>在线试用 Word 示例</strong></a> ·
-    <a href="https://github.com/shenhuang343/texlift/releases/latest/download/TeXLift.html"><strong>下载离线版</strong></a> ·
+    <a href="https://shenhuang343.github.io/texlift/TeXLift-1.0.0.zip"><strong>下载离线包</strong></a> ·
     <a href="#命令行">命令行</a> ·
     <a href="README.md">English</a>
   </p>
@@ -18,7 +18,7 @@
 
 练习题的标题、表格和编号已经排好了，公式却还是 `$\Delta=b^2-4ac$` 这样的文字。TeXLift 会在原文档中查找公式。即使 Word 在复制粘贴时把同一个表达式拆成多个文字片段，也能合并识别。
 
-1. 打开[中文版网页](https://shenhuang343.github.io/texlift/?lang=zh)，拖入 `.docx`。如需断网使用，下载 [TeXLift.html](https://github.com/shenhuang343/texlift/releases/latest/download/TeXLift.html)，用新版浏览器打开即可。
+1. 打开[中文版网页](https://shenhuang343.github.io/texlift/?lang=zh)，拖入 `.docx`。如需断网使用，下载并解压[离线包](https://shenhuang343.github.io/texlift/TeXLift-1.0.0.zip)，用新版浏览器打开 `TeXLift.html` 即可。也可以在网页底部点击「下载离线版」，单独保存 HTML 文件。
 2. 逐条预览。点击铅笔修正 LaTeX，取消勾选即可保留原文。无法转换的公式会按原文保留。
 3. 点击「下载 .docx」。在 Word 中打开新副本，点击公式就能继续编辑分子、分母、上下标等内容。
 
@@ -54,7 +54,7 @@
 
 ## 命令行
 
-下载单文件版 [texlift.mjs](https://github.com/shenhuang343/texlift/releases/latest/download/texlift.mjs)，用 Node.js 20 或更新版本运行。无需执行 `npm install`，也无需安装 Word、Pandoc 或 TeX 发行版。
+从[离线包](https://shenhuang343.github.io/texlift/TeXLift-1.0.0.zip)中解压出 `texlift.mjs`，用 Node.js 20 或更新版本运行。无需执行 `npm install`，也无需安装 Word、Pandoc 或 TeX 发行版。
 
 ```sh
 # 只列出匹配到的公式和位置，不写出文件

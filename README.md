@@ -5,7 +5,7 @@
   You can also paste Markdown, copy math from a web page, or convert a whole folder with the CLI.</p>
   <p>
     <a href="https://shenhuang343.github.io/texlift/?example=worksheet&amp;lang=en"><strong>Try the Word demo</strong></a> ·
-    <a href="https://github.com/shenhuang343/texlift/releases/latest/download/TeXLift.html"><strong>Download offline HTML</strong></a> ·
+    <a href="https://shenhuang343.github.io/texlift/TeXLift-1.0.0.zip"><strong>Download offline ZIP</strong></a> ·
     <a href="#command-line">CLI</a> ·
     <a href="README.zh-CN.md">简体中文</a>
   </p>
@@ -18,7 +18,7 @@
 
 You have a finished worksheet. The headings, table and numbering look right, but the formulas still say `$\Delta=b^2-4ac$`. TeXLift finds those expressions, even when Word has split the source across multiple formatting runs.
 
-1. [Open TeXLift](https://shenhuang343.github.io/texlift/), then drop in your `.docx`. To work offline, download [TeXLift.html](https://github.com/shenhuang343/texlift/releases/latest/download/TeXLift.html) and open it in a modern browser.
+1. [Open TeXLift](https://shenhuang343.github.io/texlift/), then drop in your `.docx`. To work offline, extract the [offline ZIP](https://shenhuang343.github.io/texlift/TeXLift-1.0.0.zip) and open `TeXLift.html` in a modern browser. You can also save the HTML alone from the web app’s footer.
 2. Review each match. Use the pencil to fix a typo, or uncheck a formula to keep its source. Unsupported expressions stay in the document as text.
 3. Click **Download .docx**. Open the new file in Word and click a converted equation to edit the fraction, exponent or other individual parts.
 
@@ -54,7 +54,7 @@ Try the [Gaussian integral](https://shenhuang343.github.io/texlift/?example=gaus
 
 ## Command line
 
-Download [texlift.mjs](https://github.com/shenhuang343/texlift/releases/latest/download/texlift.mjs). The bundled CLI needs Node.js 20 or newer. No npm install, Word, Pandoc or TeX distribution is required.
+Extract `texlift.mjs` from the [offline ZIP](https://shenhuang343.github.io/texlift/TeXLift-1.0.0.zip). The bundled CLI needs Node.js 20 or newer. No npm install, Word, Pandoc or TeX distribution is required.
 
 ```sh
 # List matches and their locations without writing a document

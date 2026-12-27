@@ -21,7 +21,7 @@ npm run build
 node dist/texlift.mjs --strict --check examples/worksheet.docx
 ```
 
-Open `dist/TeXLift.html` directly in a browser. Rebuild after changing web or conversion code. The web worker, fonts, sample documents and license notices are bundled at build time. The command-line bundle is `dist/texlift.mjs`. Build artifacts stay out of the main branch.
+Open `dist/TeXLift.html` directly in a browser. Rebuild after changing web or conversion code. The web worker, fonts, sample documents and license notices are bundled at build time. The command-line bundle is `dist/texlift.mjs`. The versioned ZIP combines both bundles, quick-start instructions, the license and checksums. Build artifacts stay out of the main branch.
 
 ## Test a change
 

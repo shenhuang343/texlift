@@ -1,0 +1,33 @@
+TeXLift
+https://github.com/shenhuang343/texlift
+
+English
+
+1. Extract the ZIP and open TeXLift.html in a modern browser.
+2. Drop in a .docx file or paste Markdown. Try Examples > Word worksheet.
+3. Review the equations and use Download .docx to save a new copy.
+
+The HTML file works on its own, including without internet access. No sign-in,
+server or installation is required. Formulas in images are unsupported.
+Check the new file in your document editor before sharing it.
+
+Optional CLI for Node.js 20 or later
+  node texlift.mjs --check draft.docx
+  node texlift.mjs draft.docx
+  node texlift.mjs notes.md -o handout.docx
+  node texlift.mjs --help
+
+SHA256SUMS contains checksums for TeXLift.html and texlift.mjs.
+Both files include third-party licenses.
+
+简体中文
+
+1. 解压后，用新版浏览器打开 TeXLift.html。
+2. 拖入 .docx 文件或粘贴 Markdown，也可以点击「示例」里的「Word 练习题」。
+3. 逐条检查公式，点击「下载 .docx」保存新副本。
+
+只保留 TeXLift.html 即可离线使用，无需安装或注册。暂不支持图片公式识别。
+请在文档编辑器中检查导出的公式和排版。
+
+如需批量转换，可使用上方的命令行示例，需要 Node.js 20 或更新版本。
+SHA256SUMS 中列出了两个程序文件的校验值。两个文件都内含第三方许可声明。
