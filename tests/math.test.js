@@ -129,3 +129,22 @@ test('inline and display style are independent on repeated calls', () => {
   );
   assert.match(convertLatex(tex`\sum_{i=1}^N y_i`).omml, /limLoc m:val="subSup"/);
 });
+
+test('blank aligned cells have an invisible text run so the row stays readable', () => {
+  const { omml } = convertLatex(tex`\begin{aligned}S&=1+2\\&=\frac{6}{2}\end{aligned}`, {
+    display: true,
+  });
+  const cells = parseXML(omml).getElementsByTagNameNS(M, 'mr')[1].getElementsByTagNameNS(M, 'e');
+  assert.equal(cells[0].textContent, '\u200b');
+  assert.equal(cells[0].getElementsByTagNameNS(M, 'nor').length, 1);
+  assert.equal(cells[1].getElementsByTagNameNS(M, 'f').length, 1);
+});
+
+test('normal text runs protect operator spacing before fractions and explicit quads', () => {
+  const { omml } = convertLatex(tex`\lim_{x\to 0}\frac{\sin x}{x}\quad 50\%`, { display: true });
+  assert.match(
+    omml,
+    /<\/m:limLow><m:r><m:rPr><m:nor\/><\/m:rPr><m:t xml:space="preserve">\u2009<\/m:t><\/m:r><m:f>/,
+  );
+  assert.match(omml, /<m:nor\/><\/m:rPr><m:t xml:space="preserve">\u2003<\/m:t>/);
+});

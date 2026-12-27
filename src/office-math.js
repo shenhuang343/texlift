@@ -40,9 +40,12 @@ function run(text, style = '') {
 function space(el) {
   const width = parseFloat(el.getAttribute('width'));
   if (!(width > 0)) return '';
-  if (width <= 0.2) return run('\u2009');
-  if (width < 0.5) return run('\u2005');
-  return run('\u2002'.repeat(Math.min(12, Math.round(2 * width))));
+  // LibreOffice drops whitespace in math runs. A normal-text run also keeps
+  // a preceding limit from being absorbed into the following numerator.
+  if (width <= 0.2) return run('\u2009', 'text');
+  if (width < 0.5) return run('\u2005', 'text');
+  const halves = Math.min(12, Math.round(2 * width));
+  return run('\u2003'.repeat(Math.floor(halves / 2)) + (halves % 2 ? '\u2002' : ''), 'text');
 }
 
 function operator(node) {
@@ -135,12 +138,15 @@ function matrix(rows) {
     columns += wrap('mc', wrap('mcPr', prop('count', '1') + prop('mcJc', side)));
   }
   const props = wrap('mPr', prop('plcHide', 1) + wrap('mcs', columns));
+  // A completely empty m:e makes LibreOffice discard a whole aligned row.
+  // A zero-width normal-text run keeps the cell blank in both editors.
+  const cell = (node) => wrap('e', emit(node) || run('\u200b', 'text'));
   return wrap(
     'm',
     props +
       grid
         .map((cells) =>
-          wrap('mr', Array.from({ length: width }, (_, i) => wrap('e', emit(cells[i]))).join('')),
+          wrap('mr', Array.from({ length: width }, (_, i) => cell(cells[i])).join('')),
         )
         .join(''),
   );
