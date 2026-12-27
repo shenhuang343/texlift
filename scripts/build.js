@@ -50,7 +50,12 @@ async function bundle(file, options = {}) {
 
 await mkdir('dist', { recursive: true });
 const worker = await bundle('web/worker.js');
-const samples = { worksheet: await base64('examples/worksheet.docx') };
+const samples = {
+  worksheet: [
+    await base64('examples/worksheet.docx'),
+    await base64('examples/worksheet.zh-CN.docx'),
+  ],
+};
 for (const name of ['gaussian', 'matrices']) {
   samples[name] = [await read(`examples/${name}.md`), await read(`examples/${name}.zh-CN.md`)];
 }

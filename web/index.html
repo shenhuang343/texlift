@@ -5,6 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-__HASH__'; worker-src blob:; style-src 'unsafe-inline'; font-src data:; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="description" content="Convert LaTeX in existing .docx files or Markdown to editable Word equations. Preview, correct and download locally. No sign-in, no uploads.">
+  <meta name="referrer" content="no-referrer">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="TeXLift — LaTeX to editable Word equations">
+  <meta property="og:description" content="Repair the formulas in an existing .docx or paste Markdown. Review each match and save a new document. Works offline.">
+  <meta property="og:image" content="https://shenhuang343.github.io/texlift/preview.png">
+  <meta property="og:image:alt" content="TeXLift converts a LaTeX source expression into an editable equation in a Word document.">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#f5f6f1">
   <title>TeXLift — LaTeX to editable Word equations</title>
   <link rel="icon" href="data:image/svg+xml;base64,__ICON__">
@@ -88,6 +97,7 @@
     <footer>
       <span class="privacy"><i data-i="shield"></i><span data-t="privacy"></span></span>
       <div class="end">
+        <a href="https://github.com/shenhuang343/texlift/releases/latest/download/TeXLift.html" id="offline" rel="noreferrer" hidden><i data-i="download"></i><span data-t="offline"></span></a>
         <a href="https://github.com/shenhuang343/texlift#command-line" id="cli" target="_blank" rel="noopener noreferrer"><i data-i="terminal"></i><span data-t="cli"></span></a>
         <button class="flat" id="about">TeXLift v__VERSION__</button>
       </div>
@@ -113,7 +123,7 @@
     <div class="dialog-title"><h2 data-t="guideTitle"></h2><button class="icon" data-a="close" data-close><i data-i="x"></i></button></div>
     <div id="guideBody"></div>
     <div class="dialog-actions">
-      <a href="https://github.com/shenhuang343/texlift" target="_blank" rel="noopener noreferrer" class="flat" data-t="docs"></a>
+      <a href="https://github.com/shenhuang343/texlift" id="docs" target="_blank" rel="noopener noreferrer" class="flat" data-t="docs"></a>
       <button class="button primary" data-close data-t="done"></button>
     </div>
   </dialog>

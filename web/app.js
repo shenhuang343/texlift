@@ -146,8 +146,10 @@ function example(name) {
   const next = blank(name === 'worksheet' ? 'docx' : 'markdown');
   next.sample = name;
   if (name === 'worksheet') {
-    next.name = 'worksheet.docx';
-    next.bytes = Uint8Array.from(atob(samples.worksheet), (c) => c.charCodeAt(0));
+    next.name = isChinese() ? 'worksheet.zh-CN.docx' : 'worksheet.docx';
+    next.bytes = Uint8Array.from(atob(samples.worksheet[isChinese() ? 1 : 0]), (c) =>
+      c.charCodeAt(0),
+    );
   } else if (name === 'broken') {
     next.text = isChinese()
       ? '# 修正公式\n\n用铅笔按钮将 sqrtt 改为 sqrt。\n\n$$\\sqrtt{x^2+y^2}$$\n\n另一个公式 $a^2+b^2=c^2$ 可以直接使用。'
@@ -306,6 +308,7 @@ function reviewAction(event) {
 function setup() {
   drawIcons();
   localize();
+  $('offline').hidden = !/^https?:$/.test(location.protocol);
   $('open').onclick = () => $('file').click();
   $('file').onchange = (e) => {
     if (e.target.files.length) openFiles([...e.target.files]);
@@ -383,7 +386,7 @@ function setup() {
     localize(true);
     if (
       state.sample &&
-      ['gaussian', 'matrices', 'broken'].includes(state.sample) &&
+      ['gaussian', 'matrices', 'broken', 'worksheet'].includes(state.sample) &&
       !state.dirty &&
       !state.edits.size &&
       !state.skip.size

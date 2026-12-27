@@ -28,6 +28,7 @@ const copy = {
   none: ['Deselect all', '全不选'],
   all: ['Select all', '全选'],
   privacy: ['Files stay on your device. No uploads.', '文档在本机处理，不会上传。'],
+  offline: ['Offline HTML', '下载离线版'],
   cli: ['Use the CLI', '命令行版'],
   drop: ['Drop a document here', '松开以打开文件'],
   close: ['Close', '关闭'],
@@ -116,7 +117,7 @@ const copy = {
     [
       [
         'Repair a Word file',
-        'Drop a .docx here or use Open file. The left pane lists matching text, not the full page layout. The original file is never overwritten.',
+        'Drop a .docx here or use Open file. The left pane lists matching text from the document. The original file stays intact.',
       ],
       [
         'Paste Markdown or one formula',
@@ -134,7 +135,7 @@ const copy = {
     [
       [
         '修复 Word 文档',
-        '拖入 .docx 或点击「打开文件」。左侧显示匹配到的原文片段，不展示完整页面。原文件不会被覆盖。',
+        '拖入 .docx 或点击「打开文件」。左侧显示匹配到的原文片段，原文件保持不变。',
       ],
       [
         '粘贴 Markdown 或单个公式',
@@ -188,7 +189,8 @@ export function localize(toggle = false) {
     p.textContent = detail;
     body.append(h, p);
   }
-  document.getElementById('cli').href = index
-    ? 'https://github.com/shenhuang343/texlift/blob/main/README.zh-CN.md#命令行'
-    : 'https://github.com/shenhuang343/texlift#command-line';
+  const docs =
+    'https://github.com/shenhuang343/texlift' + (index ? '/blob/main/README.zh-CN.md' : '');
+  document.getElementById('docs').href = docs;
+  document.getElementById('cli').href = docs + (index ? '#命令行' : '#command-line');
 }

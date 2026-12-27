@@ -90,8 +90,16 @@ async function testBrowser(name) {
     await wait(4);
     assert.equal(await find('html').getAttribute('lang'), 'zh-CN');
     await capture('chinese');
+    await sample('worksheet', 16);
+    assert.deepEqual(
+      await download('worksheet.zh-CN.fixed.docx'),
+      await readFile('examples/worksheet.zh-CN.fixed.docx'),
+    );
+    await capture('word-zh');
     await click('#language');
-    await wait(4);
+    await wait(16);
+    assert.equal(await find('#docxName strong').textContent(), 'worksheet.docx');
+    await sample('gaussian', 4);
 
     await click('#formula');
     await wait(1);
