@@ -26,5 +26,7 @@ jobs:
       - run: npm run examples && git diff --exit-code -- examples
       - run: npm run build
       - run: node dist/texlift.mjs --strict --check examples/worksheet.docx
-      - run: npx --no-install playwright-core install --with-deps chromium
+      - run: npx --no-install playwright-core install --with-deps chromium firefox webkit
       - run: npm run test:browser
+        env:
+          TEXLIFT_BROWSERS: chromium,firefox,webkit
