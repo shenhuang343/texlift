@@ -5,6 +5,7 @@
   You can also paste Markdown, copy math from a web page, or convert a whole folder with the CLI.</p>
   <p>
     <a href="https://shenhuang343.github.io/texlift/?example=worksheet&amp;lang=en"><strong>Try the Word demo</strong></a> ·
+    <a href="https://shenhuang343.github.io/texlift/demo-en.mp4">17-second video</a> ·
     <a href="https://shenhuang343.github.io/texlift/TeXLift-1.0.0.zip"><strong>Download offline ZIP</strong></a> ·
     <a href="#command-line">CLI</a> ·
     <a href="README.zh-CN.md">简体中文</a>
@@ -24,6 +25,8 @@ You have a finished worksheet. The headings, table and numbering look right, but
 
 **See the difference** · [Original worksheet](https://github.com/shenhuang343/texlift/raw/refs/heads/main/examples/worksheet.docx) · [Converted worksheet](https://github.com/shenhuang343/texlift/raw/refs/heads/main/examples/worksheet.fixed.docx) · [Try the same 16 equations online](https://shenhuang343.github.io/texlift/?example=worksheet&lang=en)
 
+In the demo, scroll to **#10**. Uncheck it to see the literal LaTeX, then check it again to get the quadratic formula. Download the result to try editing the numerator in Word.
+
 <details>
 <summary>Compare the two Word files side by side</summary>
 
@@ -31,7 +34,7 @@ You have a finished worksheet. The headings, table and numbering look right, but
 | :---: | :---: |
 | ![Worksheet with literal LaTeX in the prose, table and quadratic formula](docs/before.png) | ![The same worksheet with 16 editable equations, retaining the table and numbered exercises](docs/after.png) |
 
-Both pages were rendered from the linked files in LibreOffice. Open the converted file in Word to try editing a numerator.
+Both pages were rendered from the linked files in LibreOffice.
 
 </details>
 

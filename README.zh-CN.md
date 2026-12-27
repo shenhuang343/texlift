@@ -5,6 +5,7 @@
   也可以粘贴 Markdown、从网页复制公式，或用命令行一次处理多个文件。</p>
   <p>
     <a href="https://shenhuang343.github.io/texlift/?example=worksheet&amp;lang=zh"><strong>在线试用 Word 示例</strong></a> ·
+    <a href="https://shenhuang343.github.io/texlift/demo-zh.mp4">看 17 秒演示</a> ·
     <a href="https://shenhuang343.github.io/texlift/TeXLift-1.0.0.zip"><strong>下载离线包</strong></a> ·
     <a href="#命令行">命令行</a> ·
     <a href="README.md">English</a>
@@ -24,6 +25,8 @@
 
 **对照示例** · [原始练习题](https://github.com/shenhuang343/texlift/raw/refs/heads/main/examples/worksheet.zh-CN.docx) · [转换后的练习题](https://github.com/shenhuang343/texlift/raw/refs/heads/main/examples/worksheet.zh-CN.fixed.docx) · [在线试试这 16 个公式](https://shenhuang343.github.io/texlift/?example=worksheet&lang=zh)
 
+打开示例，滚动到**第 10 个公式**。取消勾选会显示 LaTeX 原文，重新勾选就能看到求根公式。下载后，可以在 Word 里试着修改分子。
+
 <details>
 <summary>并排查看两份 Word 文档的实际效果</summary>
 
@@ -31,7 +34,7 @@
 | :---: | :---: |
 | ![正文、表格和求根公式中的 LaTeX 原文](docs/before-zh.png) | ![转换后的 16 个原生公式，保留表格和练习题编号](docs/after-zh.png) |
 
-两张图均由上方的 Word 文件经 LibreOffice 渲染。用 Word 打开转换后的文件，即可试着修改求根公式的分子。
+两张图均由上方的 Word 文件经 LibreOffice 渲染。
 
 </details>
 
