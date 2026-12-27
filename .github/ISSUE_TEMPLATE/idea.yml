@@ -1,0 +1,16 @@
+name: Feature request / 功能建议
+description: Describe a task that TeXLift could make easier. 支持中文。
+body:
+  - type: textarea
+    id: use
+    attributes:
+      label: What are you trying to do? / 想解决什么问题？
+      description: A short, anonymized example helps. 可附一段已去除私人信息的例子。
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: What would a good result look like? / 希望得到什么结果？
+    validations:
+      required: true

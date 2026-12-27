@@ -1,0 +1,42 @@
+name: Conversion problem / 转换问题
+description: Report a missed formula, a preview issue or a problem in a saved file. 支持中文。
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use a minimal, invented example. Please remove private text, file paths and metadata.
+        请用最小示例代替私人文档，删去敏感内容、路径和文档元数据。
+  - type: dropdown
+    id: source
+    attributes:
+      label: Input / 输入方式
+      options:
+        - Existing Word document (.docx)
+        - Markdown or plain text
+        - Single formula
+        - Copied web selection
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: Small example or steps / 最小示例或操作步骤
+      description: Include the delimiters exactly as entered. 请保留输入时的公式定界符。
+      render: text
+      placeholder: 'The norm is $\sqrt{x^2+y^2}$.'
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and actual result / 预期和实际结果
+      description: Where did it go wrong? 识别、预览或导出哪一步出现了问题？
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Versions / 版本
+      description: TeXLift, browser or Node.js, and document editor if relevant. 请填写工具、浏览器或 Node.js 及文档编辑器版本。
+      placeholder: TeXLift 1.0.0, Firefox, Word for Windows
