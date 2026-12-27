@@ -1,4 +1,5 @@
 import { request, stop } from './bridge.js';
+import { recover, readClipboard } from './clipboard.js';
 import { highlight } from './editor.js';
 import { drawIcons } from './icons.js';
 import { localize, t, isChinese } from './strings.js';
@@ -192,7 +193,7 @@ function sourceChanged() {
 }
 
 function insert(text) {
-  if (state.sample) input.value = text;
+  if (state.sample && !state.dirty) input.value = text;
   else input.setRangeText(text, input.selectionStart, input.selectionEnd, 'end');
   sourceChanged();
   input.focus();
@@ -314,14 +315,23 @@ function setup() {
   $('original').onclick = () => download(state.bytes, state.name);
   input.oninput = sourceChanged;
   input.onpaste = (e) => {
-    if (state.sample && e.clipboardData?.types.includes('text/plain')) {
+    const data = e.clipboardData;
+    if (!data) return;
+    const text = data.getData('text/plain');
+    const recovered = recover(data.getData('text/html'), text, state.kind === 'formula');
+    if (recovered || (state.sample && text)) {
       e.preventDefault();
-      insert(e.clipboardData.getData('text/plain'));
+      insert(recovered || text);
+      if (recovered) toast(t('recovered'));
     }
   };
   $('paste').onclick = async () => {
+    const draft = state;
     try {
-      insert(await navigator.clipboard.readText());
+      const { text, recovered } = await readClipboard(state.kind === 'formula');
+      if (draft !== state || !(recovered || text)) return;
+      insert(recovered || text);
+      if (recovered) toast(t('recovered'));
     } catch {
       input.focus();
       toast(t('manualPaste'));
@@ -457,6 +467,8 @@ function setup() {
     $('drop').hidden = true;
     if (!document.querySelector('dialog[open]')) openFiles([...e.dataTransfer.files]);
   });
-  inspect(example('gaussian'), { newFile: true });
+  const initial = new URLSearchParams(location.search).get('example');
+  const name = ['worksheet', 'matrices', 'broken'].includes(initial) ? initial : 'gaussian';
+  inspect(example(name), { newFile: true });
 }
 setup();

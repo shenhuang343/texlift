@@ -74,6 +74,10 @@ const copy = {
   formulaHint: ['Enter LaTeX, e.g. \\frac{a}{b}', '输入 LaTeX，例如 \\frac{a}{b}'],
   wait: ['Reading…', '读取中…'],
   more: ['Show more', '加载更多'],
+  recovered: [
+    'Recovered LaTeX from the copied selection. Check the surrounding text.',
+    '已提取复制内容中的 LaTeX，请检查周围的文字。',
+  ],
   copied: ['Copied to clipboard', '已复制到剪贴板'],
   manualCopy: [
     'Press Ctrl/Cmd + C to copy the selected text.',
@@ -148,7 +152,9 @@ const copy = {
   ],
 };
 
-let index = navigator.language.toLowerCase().startsWith('zh') ? 1 : 0;
+const lang = new URLSearchParams(location.search).get('lang');
+let index =
+  lang === 'zh' ? 1 : lang === 'en' ? 0 : navigator.language.toLowerCase().startsWith('zh') ? 1 : 0;
 export const isChinese = () => index === 1;
 export function t(key, ...args) {
   const entry = copy[key][index];

@@ -158,7 +158,24 @@ async function testBrowser(name) {
     assert.equal(await find('#download').isDisabled(), true);
     await click('#clear');
     await wait(0);
-    await find('#input').fill('Try $a$ and $b$.\\n'.repeat(24).replaceAll('\\n', '\n'));
+    await page.evaluate(() => {
+      const data = new DataTransfer();
+      data.setData('text/plain', 'Duplicated visible math x2x^2x2');
+      data.setData(
+        'text/html',
+        '<p>A web equation <span class="katex"><span class="katex-mathml"><math><semantics><mi>x</mi><annotation encoding="application/x-tex">x^2</annotation></semantics></math></span><span class="katex-html">x2</span></span> and a display</p><div class="katex-display"><math><semantics><annotation encoding="application/x-tex">a+b</annotation></semantics></math></div><img src="https://invalid.example/tracker">',
+      );
+      // Firefox ignores clipboardData in a synthetic ClipboardEvent constructor.
+      const event = new Event('paste', { bubbles: true, cancelable: true });
+      Object.defineProperty(event, 'clipboardData', { value: data });
+      document.querySelector('#input').dispatchEvent(event);
+    });
+    await wait(2);
+    assert.equal(
+      await find('#input').inputValue(),
+      'A web equation \\(x^2\\) and a display\n\n\\[a+b\\]',
+    );
+    await find('#input').fill('Try $a$ and $b$.\n'.repeat(24));
     await wait(36);
     await click('#more');
     await wait(48);

@@ -54,6 +54,7 @@ function translateInline(tokens, add, links, place, header) {
   const fmt = {};
   for (const token of tokens) {
     const t = token.type;
+    if (t === 'softbreak' || t === 'hardbreak') place.line++;
     if (t === 'strong_open' || t === 'strong_close') fmt.bold = t === 'strong_open';
     else if (t === 'em_open' || t === 'em_close') fmt.italic = t === 'em_open';
     else if (t === 's_open' || t === 's_close') fmt.strike = t === 's_open';
@@ -145,7 +146,7 @@ export function inspectMarkdown(source, options = {}) {
     throw new Error('Text input exceeds 2 MiB.');
   const { equations, add } = makeReview();
   let model;
-  if (options.formula) {
+  if (options.formula && source.trim()) {
     const raw = source.trim();
     const span = mathAt(raw, 0);
     const latex = span?.end === raw.length ? span.latex : raw;
